@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}PDFWala – Free Online PDF Tools | Merge, Split, Compress PDF{% endblock %}</title>
+<meta name="description" content="{% block description %}Free online PDF tools: merge, split, compress, convert, edit, sign and protect PDF files. No installation, no signup. Fast and secure.{% endblock %}">
+<link rel="canonical" href="{{ site_url }}{{ request.path }}">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFWala">
+<meta property="og:title" content="{% block ogtitle %}PDFWala – Free Online PDF Tools{% endblock %}">
+<meta property="og:description" content="Every PDF tool you need in one place. 100% free and easy to use.">
+<meta property="og:url" content="{{ site_url }}{{ request.path }}">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23e5322d'/><text x='50' y='70' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>P</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+{% if adsense %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense }}" crossorigin="anonymous"></script>{% endif %}
+{% block schema %}{% endblock %}
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">📕 PDF<span>Wala</span></a>
+  <nav>
+    <a href="/merge-pdf">Merge</a><a href="/split-pdf">Split</a>
+    <a href="/compress-pdf">Compress</a><a href="/pdf-to-word">PDF to Word</a>
+    <a href="/#tools">All Tools</a>
+  </nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>
+  <div class="foot-grid">
+    <div><b>PDFWala</b><p>Free online PDF tools for everyone. Files are deleted automatically after processing.</p></div>
+    <div><b>Popular Tools</b>
+      <a href="/merge-pdf">Merge PDF</a><a href="/compress-pdf">Compress PDF</a>
+      <a href="/pdf-to-jpg">PDF to JPG</a><a href="/jpg-to-pdf">JPG to PDF</a></div>
+    <div><b>Company</b>
+      <a href="/about">About Us</a><a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
+  </div>
+  <p class="copy">© PDFWala. All tools are free to use.</p>
+</footer>
+</body>
+</html>

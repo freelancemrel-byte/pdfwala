@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"PDFWala","url":"{{ site_url }}/",
+"description":"Free online PDF tools: merge, split, compress, convert, edit and protect PDF files."}
+</script>
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Every PDF tool you need, in one place</h1>
+  <p>Merge, split, compress, convert, edit, sign and protect PDFs — 100% free, no signup,
+     no software to install. Your files are deleted automatically after processing.</p>
+  <div class="ad-slot">{% if adsense %}<ins class="adsbygoogle" style="display:block" data-ad-client="{{ adsense }}" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>{% else %}AdSense ad yahan aayega (ADSENSE_CLIENT set karne par){% endif %}</div>
+</section>
+<section id="tools">
+{% for cat in categories %}
+  <h2 class="cat">{{ cat }} PDF</h2>
+  <div class="grid">
+  {% for slug, name, icon, c, desc, accept, multi, fields in tools if c == cat %}
+    <a class="tool-card" href="/{{ slug }}">
+      <span class="tool-icon">{{ icon }}</span>
+      <h3>{{ name }}</h3><p>{{ desc }}</p>
+    </a>
+  {% endfor %}
+  </div>
+{% endfor %}
+</section>
+<section class="info">
+  <h2>Why use PDFWala?</h2>
+  <div class="grid">
+    <div class="tool-card"><span class="tool-icon">🆓</span><h3>Completely Free</h3>
+      <p>All tools are free with no signup and no watermark on your files.</p></div>
+    <div class="tool-card"><span class="tool-icon">🔒</span><h3>Private &amp; Secure</h3>
+      <p>Files are processed over a secure connection and deleted automatically.</p></div>
+    <div class="tool-card"><span class="tool-icon">📱</span><h3>Works Everywhere</h3>
+      <p>Phone, tablet or computer — everything runs in your browser.</p></div>
+  </div>
+</section>
+{% endblock %}

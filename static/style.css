@@ -1,0 +1,60 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+color:#1c1e21;background:#f7f8fa;line-height:1.55}
+a{color:#e5322d;text-decoration:none}
+.top{display:flex;align-items:center;gap:28px;padding:14px 5%;background:#fff;
+border-bottom:1px solid #e4e6eb;position:sticky;top:0;z-index:10}
+.logo{font-size:26px;font-weight:800;color:#1c1e21}.logo span{color:#e5322d}
+.top nav{display:flex;gap:20px;flex-wrap:wrap}.top nav a{color:#333;font-weight:600}
+.top nav a:hover{color:#e5322d}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 50px}
+.hero{text-align:center;padding:34px 10px 10px}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 12px}
+.hero p{max-width:720px;margin:0 auto;color:#555;font-size:18px}
+.cat{margin:36px 0 14px;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.tool-card{background:#fff;border:1px solid #e4e6eb;border-radius:14px;padding:20px;color:#1c1e21;
+display:block;transition:.15s}
+.tool-card:hover{border-color:#e5322d;transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.tool-icon{font-size:34px}.tool-card h3{margin:10px 0 6px}.tool-card p{margin:0;color:#65676b;font-size:14px}
+.ad-slot{margin:26px auto;max-width:820px;min-height:90px;background:#fff;border:1px dashed #ccc;
+border-radius:10px;display:grid;place-items:center;color:#999;font-size:13px;padding:10px}
+.crumbs{color:#65676b;font-size:14px;margin-bottom:8px}
+.tool-head{text-align:center;padding:18px 0 6px}.tool-head h1{font-size:clamp(28px,5vw,40px);margin:0}
+.tool-head p{color:#555;font-size:17px}
+.uploader{background:#fff;border:1px solid #e4e6eb;border-radius:16px;padding:26px;max-width:680px;margin:18px auto}
+.drop{display:grid;place-items:center;gap:6px;border:2px dashed #e5322d;border-radius:14px;
+padding:36px 16px;cursor:pointer;text-align:center;background:#fff5f5}
+.drop.over{background:#ffe3e1}.drop-icon{font-size:44px}.drop small{color:#65676b}
+#file-name{font-weight:700;color:#e5322d;word-break:break-all}
+.field{display:block;margin:16px 0;font-weight:600}
+.field input,.field select,.field textarea{width:100%;margin-top:6px;padding:12px;border:1px solid #ccd0d5;
+border-radius:10px;font:inherit}
+.cta{width:100%;background:#e5322d;color:#fff;border:0;border-radius:12px;padding:16px;
+font-size:18px;font-weight:800;cursor:pointer;margin-top:10px}
+.cta:hover{background:#c62824}.cta:disabled{opacity:.6}
+.note{text-align:center;color:#65676b;font-size:13px}
+.error{max-width:680px;margin:14px auto;background:#fdecea;border:1px solid #f5c6c2;color:#8c1d18;
+border-radius:12px;padding:14px 18px;font-weight:600}
+.info{max-width:820px;margin:34px auto}.info h2{margin-top:28px}
+.page{background:#fff;border:1px solid #e4e6eb;border-radius:16px;padding:30px}
+footer{background:#1c1e21;color:#cfd2d6;padding:36px 5% 20px;margin-top:40px}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px;max-width:1100px;margin:0 auto}
+footer a{display:block;color:#cfd2d6;margin:7px 0}footer a:hover{color:#fff}
+.copy{text-align:center;color:#8a8d91;font-size:13px;margin-top:26px}
+@media(max-width:640px){.top{gap:14px}.top nav{gap:12px;font-size:14px}}
+
+.secondary-btn{background:#fff;color:#e5322d;border:2px solid #e5322d;margin-bottom:14px}
+.secondary-btn:hover{background:#fff5f5}
+.thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;margin:12px 0}
+.thumb{position:relative;border:2px solid #e4e6eb;border-radius:10px;padding:6px;cursor:pointer;
+text-align:center;background:#fff}
+.thumb img{width:100%;border-radius:6px;display:block}
+.thumb span{font-size:12px;color:#65676b}
+.thumb.sel{border-color:#e5322d;background:#fff5f5}
+.thumb-check{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;
+background:#e5322d;color:#fff;display:none;place-items:center;font-size:13px}
+.thumb.sel .thumb-check{display:grid}
+.merge-row{display:flex;align-items:center;gap:8px;background:#f7f8fa;border:1px solid #e4e6eb;
+border-radius:10px;padding:9px 12px;margin:7px 0}
+.merge-row span{flex:1;word-break:break-all;font-weight:600}
+.mini-btn{border:1px solid #ccd0d5;background:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer}

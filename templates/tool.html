@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% set slug, name, icon, cat, desc, accept, multi, fields = tool %}
+{% block title %}{{ name }} Online Free – PDFWala{% endblock %}
+{% block description %}{{ desc }} Free online {{ name|lower }} tool. No signup, no installation. Fast, secure and easy to use.{% endblock %}
+{% block ogtitle %}{{ name }} Online Free – PDFWala{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"{{ name }} – PDFWala",
+"url":"{{ site_url }}/{{ slug }}","applicationCategory":"UtilitiesApplication",
+"operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
+"description":"{{ desc }}"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is {{ name }} free?","acceptedAnswer":{"@type":"Answer","text":"Yes, {{ name }} on PDFWala is completely free with no signup."}},
+{"@type":"Question","name":"Are my files safe?","acceptedAnswer":{"@type":"Answer","text":"Files are processed securely and deleted automatically after processing."}},
+{"@type":"Question","name":"Do I need to install software?","acceptedAnswer":{"@type":"Answer","text":"No. Everything works online in your browser on phone or computer."}}]}
+</script>
+{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="/">Home</a> › <a href="/#tools">{{ cat }} PDF</a> › {{ name }}</nav>
+<section class="tool-head">
+  <h1>{{ icon }} {{ name }}</h1>
+  <p>{{ desc }}</p>
+</section>
+{% if error %}<div class="error">⚠️ {{ error }}</div>{% endif %}
+<form class="uploader" method="post" enctype="multipart/form-data" id="tool-form">
+  {% if accept %}
+  <label class="drop" id="drop">
+    <span class="drop-icon">📁</span>
+    <b>Select file{{ 's' if multi else '' }}</b>
+    <small>ya file yahan drag &amp; drop karein · Max 50 MB</small>
+    <input type="file" name="files" accept="{{ accept }}" {% if multi %}multiple{% endif %} required hidden id="file-input">
+    <span id="file-name"></span>
+  </label>
+  {% endif %}
+  {% for fname, label, ftype, opts in fields %}
+  <label class="field">{{ label }}
+    {% if ftype == 'select' %}
+    <select name="{{ fname }}">{% for o in opts %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select>
+    {% elif ftype == 'textarea' %}
+    <textarea name="{{ fname }}" rows="8">{{ opts }}</textarea>
+    {% else %}
+    <input type="{{ ftype }}" name="{{ fname }}" value="{{ opts }}">
+    {% endif %}
+  </label>
+  {% endfor %}
+  {% if preview %}
+  <button class="cta secondary-btn" type="button" id="preview-btn">👁️ Pages dekho aur select karo</button>
+  <div id="picker" style="display:none">
+    <p class="note" id="picker-hint">Pages par click karke select karein.</p>
+    <div class="thumb-grid" id="thumb-grid"></div>
+  </div>
+  <input type="hidden" name="file_token" id="file-token">
+  {% endif %}
+  {% if slug == 'merge-pdf' %}
+  <div id="merge-list"></div>
+  {% endif %}
+  <button class="cta" type="submit" id="submit-btn">{{ name }} →</button>
+  <p class="note">🔒 Files processing ke baad automatic delete ho jati hain.</p>
+</form>
+<div class="ad-slot">{% if adsense %}<ins class="adsbygoogle" style="display:block" data-ad-client="{{ adsense }}" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>{% else %}AdSense ad yahan aayega{% endif %}</div>
+<section class="info">
+  <h2>How to use {{ name }}</h2>
+  <ol>
+    <li>Upar apni file select karein{% if fields %} aur options bharein{% endif %}.</li>
+    <li><b>{{ name }}</b> button dabayein — processing kuch seconds mein ho jayegi.</li>
+    <li>Taiyaar file automatic download ho jayegi.</li>
+  </ol>
+  <h2>Frequently asked questions</h2>
+  <h3>Is {{ name }} free?</h3><p>Yes, bilkul free hai — koi signup nahi, koi watermark nahi.</p>
+  <h3>Are my files safe?</h3><p>Files secure connection par process hoti hain aur automatic delete ho jati hain.</p>
+  <h3>Phone par chalega?</h3><p>Haan, ye tool phone, tablet aur computer — sab par browser mein chalta hai.</p>
+</section>
+<section>
+  <h2 class="cat">More {{ cat }} tools</h2>
+  <div class="grid">
+  {% for s2, n2, i2, c2, d2, a2, m2, f2 in tools if c2 == cat and s2 != slug %}
+    <a class="tool-card" href="/{{ s2 }}"><span class="tool-icon">{{ i2 }}</span><h3>{{ n2 }}</h3><p>{{ d2 }}</p></a>
+  {% endfor %}
+  </div>
+</section>
+<script>
+const input=document.getElementById('file-input'),drop=document.getElementById('drop'),
+nameEl=document.getElementById('file-name'),btn=document.getElementById('submit-btn');
+if(input){input.addEventListener('change',()=>{nameEl.textContent=[...input.files].map(f=>f.name).join(', ');});
+['dragover','dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();
+drop.classList.toggle('over',ev==='dragover');
+if(ev==='drop'&&e.dataTransfer.files.length){input.files=e.dataTransfer.files;
+nameEl.textContent=[...input.files].map(f=>f.name).join(', ');}}));}
+// ---- Visual page picker (split / delete / extract / organize / rotate) ----
+const previewBtn=document.getElementById('preview-btn');
+if(previewBtn){
+  const selected=new Set(); let order=[];
+  const specInput=document.querySelector('input[name="spec"],input[name="order"]');
+  const isOrder=specInput&&specInput.name==='order';
+  function syncSpec(){
+    if(!specInput)return;
+    specInput.value=isOrder?order.join(','):[...selected].sort((a,b)=>a-b).join(',');
+  }
+  previewBtn.addEventListener('click',async()=>{
+    if(!input.files.length){alert('Pehle PDF select karein.');return;}
+    previewBtn.disabled=true;previewBtn.textContent='Pages load ho rahe hain… ⏳';
+    const fd=new FormData();fd.append('files',input.files[0]);
+    try{
+      const res=await fetch('/api/preview',{method:'POST',body:fd});
+      const j=await res.json();
+      if(!res.ok)throw new Error(j.error||'Preview fail hua');
+      document.getElementById('file-token').value=j.token;
+      input.required=false;
+      const grid=document.getElementById('thumb-grid');grid.innerHTML='';
+      selected.clear();order=[];
+      j.thumbs.forEach((b64,i)=>{
+        const d=document.createElement('div');d.className='thumb';
+        d.innerHTML='<img alt="Page '+(i+1)+'" src="data:image/jpeg;base64,'+b64+'"><span>Page '+(i+1)+'</span><b class="thumb-check">✓</b>';
+        d.addEventListener('click',()=>{
+          const n=i+1;
+          if(isOrder){
+            const at=order.indexOf(n);
+            if(at>=0)order.splice(at,1);else order.push(n);
+            d.classList.toggle('sel',order.includes(n));
+            d.querySelector('.thumb-check').textContent=order.includes(n)?order.indexOf(n)+1:'✓';
+            grid.querySelectorAll('.thumb').forEach((el,k)=>{
+              const pos=order.indexOf(k+1);
+              el.querySelector('.thumb-check').textContent=pos>=0?pos+1:'✓';});
+          }else{
+            selected.has(n)?selected.delete(n):selected.add(n);
+            d.classList.toggle('sel',selected.has(n));
+          }
+          syncSpec();
+        });
+        grid.appendChild(d);
+      });
+      document.getElementById('picker').style.display='block';
+      document.getElementById('picker-hint').textContent=
+        'Total '+j.total+' pages. '+(isOrder?'Naye order mein pages par click karein (1,2,3…).':'Jo pages chahiye unpar click karein.');
+      previewBtn.textContent='👁️ Pages phir se load karo';
+    }catch(e){alert(e.message);}
+    previewBtn.disabled=false;
+  });
+}
+// ---- Merge: file order list with up/down ----
+const mergeList=document.getElementById('merge-list');
+if(mergeList&&input){
+  let files=[];
+  function render(){
+    mergeList.innerHTML=files.length?'<p class="note">Merge ka order (upar wala pehle aayega):</p>':'';
+    files.forEach((f,i)=>{
+      const row=document.createElement('div');row.className='merge-row';
+      row.innerHTML='<span>'+(i+1)+'. '+f.name+'</span>';
+      const up=document.createElement('button');up.type='button';up.textContent='↑';up.className='mini-btn';
+      const dn=document.createElement('button');dn.type='button';dn.textContent='↓';dn.className='mini-btn';
+      const rm=document.createElement('button');rm.type='button';rm.textContent='✕';rm.className='mini-btn';
+      up.onclick=()=>{if(i>0){[files[i-1],files[i]]=[files[i],files[i-1]];sync();}};
+      dn.onclick=()=>{if(i<files.length-1){[files[i+1],files[i]]=[files[i],files[i+1]];sync();}};
+      rm.onclick=()=>{files.splice(i,1);sync();};
+      row.append(up,dn,rm);mergeList.appendChild(row);
+    });
+  }
+  function sync(){
+    const dt=new DataTransfer();files.forEach(f=>dt.items.add(f));input.files=dt.files;
+    nameEl.textContent=files.map(f=>f.name).join(', ');render();
+  }
+  input.addEventListener('change',()=>{files=[...input.files];render();});
+}
+document.getElementById('tool-form').addEventListener('submit',()=>{
+btn.disabled=true;btn.textContent='Processing… ⏳';setTimeout(()=>{btn.disabled=false;
+btn.textContent='{{ name }} →';},8000);});
+</script>
+{% endblock %}
